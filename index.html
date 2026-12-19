@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Golf Swing Analyser | Private, On-Device</title>
-  <meta name="description" content="Analyse your golf swing privately in your browser. Step through phone video, find peak motion and measure swing-plane angles. No signup or upload.">
+  <meta name="description" content="Free golf swing analyser (analyzer) that runs in your browser. Step through phone video frame by frame and measure swing-plane angles. No app, no upload.">
   <link rel="canonical" href="https://freegolfswing.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Free Golf Swing Analyser — Private & On-Device">
@@ -36,7 +36,8 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         "url": "https://freegolfswing.com/",
         "name": "Free Golf Swing",
         "description": "Private, browser-based golf swing video analysis and practical filming guides.",
-        "inLanguage": "en-GB"
+        "inLanguage": "en-GB",
+        "publisher": {"@type": "Organization", "name": "Free Golf Swing", "url": "https://freegolfswing.com/"}
       },
       {
         "@type": "SoftwareApplication",
@@ -50,7 +51,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         "description": "A free on-device tool for stepping through golf swing video, detecting peak motion and measuring swing-plane angles.",
         "isAccessibleForFree": true,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
-        "featureList": ["Local video processing", "Frame stepping", "Motion scan", "Manual swing-plane angle measurement", "No account required"]
+        "featureList": ["Local video processing with no upload", "Frame-by-frame stepping", "Pixel-change motion scan", "Manual two-point swing-plane angle measurement", "Angle comparison against a saved baseline", "Keyboard-accessible marking", "No account or app install required"]
       },
       {
         "@type": "FAQPage",
@@ -69,6 +70,21 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
             "@type": "Question",
             "name": "What camera angle is best for checking swing plane?",
             "acceptedAnswer": {"@type": "Answer", "text": "Use a down-the-line view with the lens around hand height and aimed through the hands toward the target line. Keep the phone level and fixed."}
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install a golf swing analyzer app?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. Free Golf Swing is a web page, not an app. It runs in a modern browser on a phone, tablet or computer, so there is nothing to install and no account to create."}
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my iPhone video play sound but show no picture?",
+            "acceptedAnswer": {"@type": "Answer", "text": "iPhones set to High Efficiency record HEVC (H.265) video, which some browsers, including Chrome on many Windows PCs, cannot decode. Try Safari, export the clip as H.264 MP4, or set Settings > Camera > Formats to Most Compatible before recording."}
+          },
+          {
+            "@type": "Question",
+            "name": "What does the angle measurement mean?",
+            "acceptedAnswer": {"@type": "Answer", "text": "It is the angle of the line you draw, measured anticlockwise from the horizontal edge of the video from 0° to 180°. It is a 2D screen-space reading, so compare it only between clips filmed from the same fixed camera position."}
           }
         ]
       }
@@ -93,9 +109,9 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow">Private by design · Free to use</p>
-          <h1>See what your golf swing is really doing.</h1>
-          <p class="hero-copy">Turn a phone video into a useful practice check. <strong>Step frame by frame, find the fastest part of the motion and measure a visible swing-plane line</strong>—all in your browser, with no account and no upload.</p>
+          <p class="eyebrow">For golfers who film their own swing · Free · Private</p>
+          <h1>Free golf swing analyser that runs in your browser</h1>
+          <p class="hero-copy">Load a swing video from your phone, then <strong>step through it frame by frame, find the fastest part of the motion and measure a visible swing-plane angle</strong>. Built for golfers practising on their own between lessons—no app to install, no account and no upload.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#analyser-tool">Analyse my swing</a>
             <a class="button button-secondary" href="#how-it-works">Learn the 2-minute method</a>
@@ -207,6 +223,8 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
           <a class="guide-card" href="/guides/check-swing-plane-without-coach.html"><span>Swing plane</span><h3>Check your swing plane without a coach</h3><p>Pick a camera line, mark the shaft and compare like with like.</p></a>
           <a class="guide-card" href="/guides/phone-camera-golf-swing-angle.html"><span>Camera setup</span><h3>Best phone camera angle for a golf swing</h3><p>Down-the-line and face-on positions that avoid misleading parallax.</p></a>
           <a class="guide-card" href="/guides/common-driver-swing-faults.html"><span>Driver faults</span><h3>Common driver swing faults on video</h3><p>What five familiar patterns may look like—and what not to assume.</p></a>
+          <a class="guide-card" href="/guides/how-to-film-golf-swing.html"><span>Recording</span><h3>How to film your golf swing on a phone</h3><p>Frame rate, light, framing and the iPhone format setting that stops playback.</p></a>
+          <a class="guide-card" href="/guides/golf-swing-angle-explained.html"><span>Measurement</span><h3>Golf swing angles on video explained</h3><p>How the 0–180° line angle works and why it is a 2D reading.</p></a>
         </div>
       </div>
     </section>
@@ -219,6 +237,9 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         <details><summary>Can the tool diagnose every swing fault?</summary><p>No. It provides frame controls, a motion cue and manual angle measurement. Those observations can improve your practice feedback, but they do not replace a qualified PGA professional or medical advice.</p></details>
         <details><summary>What camera angle is best for checking swing plane?</summary><p>Use a down-the-line view with the lens around hand height and aimed through the hands toward the target line. Keep the phone level, fixed and far enough back to include the club throughout the swing.</p></details>
         <details><summary>Why does my MOV file not play?</summary><p>MOV is a container, and the codec inside may not be supported by every browser. If it fails, export the clip as MP4 with H.264 video or try the original clip in Safari on the recording iPhone.</p></details>
+        <details><summary>Do I need to install a golf swing analyzer app?</summary><p>No. Free Golf Swing is a web page, not an app. It runs in a modern browser on a phone, tablet or computer, so there is nothing to install and no account to create.</p></details>
+        <details><summary>Why does my iPhone video play sound but show no picture?</summary><p>iPhones set to High Efficiency record HEVC (H.265) video, which some browsers, including Chrome on many Windows PCs, cannot decode. Try Safari, export the clip as H.264 MP4, or set Settings › Camera › Formats to Most Compatible before recording. The guide to <a href="/guides/how-to-film-golf-swing.html">filming your golf swing on a phone</a> covers the other settings.</p></details>
+        <details><summary>What does the angle measurement mean?</summary><p>It is the angle of the line you draw, measured anticlockwise from the horizontal edge of the video from 0° to 180°. It is a 2D screen-space reading, so compare it only between clips filmed from the same fixed camera position. See <a href="/guides/golf-swing-angle-explained.html">golf swing angles on video explained</a>.</p></details>
       </div>
     </section>
   </main>
@@ -227,7 +248,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <div class="container">
       <div class="footer-grid">
         <div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Free Golf Swing</a><p>Private, practical video feedback for golfers who want to practise with evidence.</p></div>
-        <div class="footer-links"><a href="/#analyser-tool">Free swing analyser</a><a href="/guides/analyse-golf-swing-at-home.html">Analyse at home</a><a href="/guides/phone-camera-golf-swing-angle.html">Camera angles</a><a href="/guides/common-driver-swing-faults.html">Driver faults</a><button type="button" data-consent-manage>Privacy choices</button></div>
+        <div class="footer-links"><a href="/#analyser-tool">Free swing analyser</a><a href="/guides/analyse-golf-swing-at-home.html">Analyse at home</a><a href="/guides/phone-camera-golf-swing-angle.html">Camera angles</a><a href="/guides/common-driver-swing-faults.html">Driver faults</a><a href="/guides/how-to-film-golf-swing.html">Film your swing</a><a href="/guides/golf-swing-angle-explained.html">Swing angles explained</a><button type="button" data-consent-manage>Privacy choices</button></div>
       </div>
       <p class="footer-small">© <span data-year></span> Free Golf Swing. Educational feedback only; not a substitute for professional coaching or medical advice.</p>
     </div>

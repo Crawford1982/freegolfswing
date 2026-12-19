@@ -112,6 +112,7 @@
 
   function canvasPoint(event) {
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
     return {
       x: (event.clientX - rect.left) * (canvas.width / rect.width),
       y: (event.clientY - rect.top) * (canvas.height / rect.height)
@@ -150,6 +151,13 @@
   });
 
   video.addEventListener('loadedmetadata', () => {
+    if (!video.videoWidth || !video.videoHeight) {
+      // Audio decoded but the picture did not (commonly HEVC/H.265 from iPhones in browsers without HEVC support).
+      analyser.classList.remove('is-ready');
+      resetMarks();
+      setStatus('This browser could read the file but not its video picture. iPhone clips are often HEVC: try Safari, export the clip as MP4 (H.264), or set iPhone Settings > Camera > Formats to Most Compatible before recording.', 'error');
+      return;
+    }
     timeline.max = video.duration;
     timeline.step = 0.01;
     durationEl.textContent = formatTime(video.duration);
@@ -188,9 +196,15 @@
   });
 
   function addMeasurementPoint(point) {
-    if (!marking || scanning) return;
+    if (!marking || scanning || !point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
     points.push(point);
     if (points.length === 2) {
+      if (points[0].x === points[1].x && points[0].y === points[1].y) {
+        points.pop();
+        setStatus('Both points are in the same place. Place the second point further along the shaft or plane line.', 'error');
+        drawOverlay();
+        return;
+      }
       currentAngle = calculateAngle(points[0], points[1]);
       angleResult.textContent = `${currentAngle.toFixed(1)}°`;
       buttons.save.disabled = false;
@@ -223,13 +237,15 @@
   });
 
   buttons.save.addEventListener('click', () => {
-    if (currentAngle === null) return;
+    if (currentAngle === null || !Number.isFinite(currentAngle)) return;
     if (savedAngle === null) {
       savedAngle = currentAngle;
       differenceResult.textContent = 'Baseline saved';
       setStatus(`Saved ${savedAngle.toFixed(1)}° as the baseline. Move to another frame and mark a second line.`);
     } else {
-      const difference = Math.abs(currentAngle - savedAngle);
+      // Lines have no direction, so 178° and 2° are 4° apart, not 176°.
+      const rawDifference = Math.abs(currentAngle - savedAngle) % 180;
+      const difference = Math.min(rawDifference, 180 - rawDifference);
       differenceResult.textContent = `${difference.toFixed(1)}°`;
       setStatus(`Compared with the saved baseline: ${difference.toFixed(1)}° difference. Camera position must remain fixed for a useful comparison.`);
     }
